@@ -24,6 +24,10 @@ The system uses **FastAPI** for the API layer, **BullMQ** for asynchronous proce
 ## Architecture
 ![Architecture Diagram](./architecture.png)
 
+## Demo
+
+[![Watch the SentinelRag demo](./Screenshot%202026-12-07%20231006.png)](./SentinelRag_demo.mp4)
+
 ---
 
 # Key Features
