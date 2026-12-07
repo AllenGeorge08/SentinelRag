@@ -1,17 +1,11 @@
 from langsmith import Client
 import pandas as pd 
 import os 
-from dotenv import load_dotenv
-from typing_extensions import Annotated,TypedDict
-from app.evaluation.metrics.answer_relevance import relevance
-from app.evaluation.metrics.faithfulness import faithfulness
-from app.evaluation.metrics.correctness import correctness
-from app.evaluation.metrics.retrieval_relevance import retrieval_relevance
-from app.rag.queues.worker import process_query
 from pathlib import Path
+from dotenv import load_dotenv
 
-#Creating dataset
-load_dotenv()
+# Creating dataset
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[2] / ".env", override=True)
 
 LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
 print("API Keys Configured Succesfully")

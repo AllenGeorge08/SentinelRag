@@ -6,6 +6,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
+from pathlib import Path
 from langsmith import traceable
 from openrouter import OpenRouter
 from qdrant_client.models import models
@@ -21,7 +22,7 @@ from app.rag.config.config import (
 import asyncio
 from bullmq import Job, Worker 
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
 or_client = OpenRouter(api_key=os.environ["OPENROUTER_API_KEY"])
 RERANK_MODEL = "cohere/rerank-5-fast"  # or "cohere/rerank-5-pro"

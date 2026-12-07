@@ -5,3 +5,5 @@ venv/
 Changes.MD
 .ruff_cache
 .pytest_cache
+node_modules/
+frontend/dist/

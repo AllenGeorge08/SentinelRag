@@ -2,7 +2,7 @@ PYTHON := $(CURDIR)/venv/bin/python
 PYTHONPATH := $(CURDIR)/app:$(CURDIR)
 LOG_DIR := $(CURDIR)/logs
 
-.PHONY: test evaluate ingest worker server
+.PHONY: test evaluate ingest worker server frontend-install frontend app down
 
 test:
 	PYTHONPATH="$(PYTHONPATH)" $(PYTHON) -m pytest tests/
@@ -19,3 +19,20 @@ worker:
 
 server:
 	cd app && PYTHONPATH="$(PYTHONPATH)" $(PYTHON) -m rag.main
+
+frontend-install:
+	cd frontend && npm install
+
+frontend:
+	cd frontend && npm run dev
+
+app: frontend-install
+	@cd app && PYTHONPATH="$(PYTHONPATH)" $(PYTHON) -m rag.main > /tmp/sentinelrag-server.log 2>&1 &
+	@cd app && PYTHONPATH="$(PYTHONPATH)" $(PYTHON) -m app.rag.queues.worker > /tmp/sentinelrag-worker.log 2>&1 &
+	@cd frontend && npm run dev
+
+down:
+	-pkill -f "rag.main" || true
+	-pkill -f "app.rag.queues.worker" || true
+	-pkill -f "vite" || true
+	@echo "SentinelRag servers stopped."
