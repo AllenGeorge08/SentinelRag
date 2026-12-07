@@ -1,17 +1,18 @@
 from csv import Error
+from pathlib import Path
 from qdrant_client import QdrantClient
 from dotenv import load_dotenv
 import os 
 import logging
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).resolve().parents[3] / ".env", override=True)
 
-try:
-    QDRANT_URL= os.getenv("QDRANT_CLUSTER_ENDPOINT")
-    QDRANT_API_KEY=os.getenv("QDRANT_API_KEY")
-    print("Qdrant API Keys Loaded....")
-except:
+QDRANT_URL = os.getenv("QDRANT_CLUSTER_ENDPOINT")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
+if not QDRANT_URL or not QDRANT_API_KEY:
     raise Error("Qdrant credentials not found")
+
+print("Qdrant API Keys Loaded....")
 
 
 try:
